@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wesley Methodist Church Van Log</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #f4f4f5; }
+        .log-container { max-width: 1000px; margin: 2rem auto; background-color: #ffffff; border-radius: 0.5rem; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -2px rgba(0,0,0,0.1); padding: 2rem; }
+        .form-section { border-bottom: 1px solid #e4e4e7; padding-bottom: 1.5rem; margin-bottom: 1.5rem; }
+        .form-section:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+        .form-label { display: block; font-weight: 500; color: #18181b; margin-bottom: 0.5rem; }
+        .form-input { width: 100%; border: 1px solid #d4d4d8; border-radius: 0.375rem; padding: 0.5rem 0.75rem; transition: border-color 0.2s, box-shadow 0.2s; }
+        .form-input:focus { outline: none; border-color: #1d4ed8; box-shadow: 0 0 0 2px #bfdbfe; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 1rem; }
+        .checkbox-label { display: flex; align-items: center; gap: 0.5rem; font-weight: 400; }
+        @media print { body { background-color: #ffffff; } .log-container { width: 100%; max-width: 100%; margin: 0; padding: 0; box-shadow: none; border-radius: 0; } .print-button { display: none; } input, textarea { border: 1px solid #000; } .form-section { page-break-inside: avoid; } }
+    </style>
+</head>
+<body>
+
+<div class="log-container">
+    <header class="pb-6 mb-6 border-b border-zinc-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div>
+            <h1 class="text-2xl font-bold text-zinc-900">Wesley Methodist Church of Ghana USA Inc</h1>
+            <p class="text-sm text-zinc-600">Van Usage Log</p>
+            <p class="mt-2 text-sm text-zinc-500">+1 718-252-1125  |  brookmeth04@gmail.com</p>
+        </div>
+        <img src="image_4ccefd.jpg" alt="Church Logo" class="w-24 h-24 rounded-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/96x96/facc15/18181b?text=WMC'">
+    </header>
+
+    <form>
+        <!-- Trip Details -->
+        <fieldset class="form-section">
+            <legend class="text-lg font-semibold text-blue-700 mb-4">Trip Details</legend>
+            <label for="org-name" class="form-label">Organization Name</label>
+            <input type="text" id="org-name" class="form-input">
+
+            <label for="purpose" class="form-label mt-4">Purpose of Trip</label>
+            <input type="text" id="purpose" class="form-input" placeholder="e.g., Youth event, food pantry delivery">
+
+            <label for="destination" class="form-label mt-4">Destination(s)</label>
+            <input type="text" id="destination" class="form-input">
+        </fieldset>
+
+        <!-- Driver Information -->
+        <fieldset class="form-section">
+            <legend class="text-lg font-semibold text-blue-700 mb-4">Driver Information</legend>
+            <label for="driver-name" class="form-label">Designated Driver(s)</label>
+            <input type="text" id="driver-name" class="form-input">
+
+            <label for="driver-license" class="form-label mt-4">Driver's License #</label>
+            <input type="text" id="driver-license" class="form-input">
+
+            <label for="driver-signature" class="form-label mt-4">Driver's Signature</label>
+            <input type="text" id="driver-signature" class="form-input" placeholder="Type name for digital signature or sign when printed">
+        </fieldset>
+
+        <!-- Vehicle Log: Pre-Trip -->
+        <fieldset class="form-section">
+            <legend class="text-lg font-semibold text-blue-700 mb-4">Vehicle Log: Pre-Trip (Departure)</legend>
+            <label for="date-out" class="form-label">Date Out</label>
+            <input type="date" id="date-out" class="form-input">
+
+            <label for="time-out" class="form-label mt-4">Time Out</label>
+            <input type="time" id="time-out" class="form-input">
+
+            <label for="odo-out" class="form-label mt-4">Odometer Out</label>
+            <input type="number" id="odo-out" class="form-input" placeholder="e.g., 45123">
+
+            <label class="form-label mt-4">Gas Tank Level (Out)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="radio" name="gas-out"> Full</label>
+                <label class="checkbox-label"><input type="radio" name="gas-out"> 3/4</label>
+                <label class="checkbox-label"><input type="radio" name="gas-out"> 1/2</label>
+                <label class="checkbox-label"><input type="radio" name="gas-out"> 1/4</label>
+                <label class="checkbox-label"><input type="radio" name="gas-out"> Empty</label>
+            </div>
+
+            <label class="form-label mt-4">Vehicle Cleanliness (Out)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="radio" name="clean-out"> Clean</label>
+                <label class="checkbox-label"><input type="radio" name="clean-out"> Minor Mess</label>
+                <label class="checkbox-label"><input type="radio" name="clean-out"> Unacceptable</label>
+            </div>
+
+            <label for="pre-condition" class="form-label mt-4">Pre-Trip Condition</label>
+            <textarea id="pre-condition" rows="3" class="form-input" placeholder="Note any existing scratches, dents, or concerns."></textarea>
+        </fieldset>
+
+        <!-- Vehicle Log: Post-Trip -->
+        <fieldset class="form-section">
+            <legend class="text-lg font-semibold text-blue-700 mb-4">Vehicle Log: Post-Trip (Return)</legend>
+            <label for="date-in" class="form-label">Date In</label>
+            <input type="date" id="date-in" class="form-input">
+
+            <label for="time-in" class="form-label mt-4">Time In</label>
+            <input type="time" id="time-in" class="form-input">
+
+            <label for="odo-in" class="form-label mt-4">Odometer In</label>
+            <input type="number" id="odo-in" class="form-input" placeholder="e.g., 45321">
+
+            <label for="total-miles" class="form-label mt-4">Total Miles Driven</label>
+            <input type="number" id="total-miles" class="form-input" placeholder="Auto-calculated" readonly>
+
+            <label class="form-label mt-4">Gas Tank Level (In)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="radio" name="gas-in"> Full</label>
+                <label class="checkbox-label"><input type="radio" name="gas-in"> 3/4</label>
+                <label class="checkbox-label"><input type="radio" name="gas-in"> 1/2</label>
+                <label class="checkbox-label"><input type="radio" name="gas-in"> 1/4</label>
+                <label class="checkbox-label"><input type="radio" name="gas-in"> Empty</label>
+            </div>
+
+            <label class="form-label mt-4">Vehicle Cleanliness (In)</label>
+            <div class="checkbox-group">
+                <label class="checkbox-label"><input type="radio" name="clean-in"> Clean</label>
+                <label class="checkbox-label"><input type="radio" name="clean-in"> Minor Mess</label>
+                <label class="checkbox-label"><input type="radio" name="clean-in"> Unacceptable</label>
+            </div>
+
+            <label for="post-condition" class="form-label mt-4">Post-Trip Condition</label>
+            <textarea id="post-condition" rows="3" class="form-input" placeholder="Note any new scratches, dents, or mechanical issues."></textarea>
+        </fieldset>
+
+        <!-- Notes -->
+        <fieldset class="form-section">
+            <legend class="text-lg font-semibold text-blue-700 mb-4">Notes & Incident Report</legend>
+            <textarea id="notes" rows="5" class="form-input" placeholder="Document any incidents, tickets, or warnings."></textarea>
+        </fieldset>
+
+        <div class="mt-6 text-center">
+            <button type="button" onclick="window.print()" class="print-button bg-blue-600 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-blue-700 transition-colors">Print Log</button>
+        </div>
+    </form>
+</div>
+
+<script>
+// Auto-calculate Total Miles
+const odoInInput = document.getElementById('odo-in');
+const odoOutInput = document.getElementById('odo-out');
+const totalMilesInput = document.getElementById('total-miles');
+
+if(odoInInput && odoOutInput && totalMilesInput) {
+    function calculateMiles() {
+        const odoOut = parseInt(odoOutInput.value) || 0;
+        const odoIn = parseInt(odoInInput.value) || 0;
+        totalMilesInput.value = odoIn >= odoOut ? odoIn - odoOut : '';
+    }
+    odoInInput.addEventListener('input', calculateMiles);
+    odoOutInput.addEventListener('input', calculateMiles);
+} else {
+    console.error('Odometer input elements are missing in the HTML.');
+}
+</script>
+
+</body>
+</html>
